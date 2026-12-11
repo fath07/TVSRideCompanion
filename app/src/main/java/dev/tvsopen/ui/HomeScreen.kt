@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -110,7 +109,7 @@ fun HomeScreen(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp),
     ) {
-        Header(connection, connected)
+        SessionRideDashboard(connection, vehicleModel)
 
         // Collected in this small section, not in MainActivity: the HUD is
         // updated per navigation step, and a root collection recomposed every
@@ -276,68 +275,6 @@ private fun SectionLabel(text: String) {
         modifier = Modifier.padding(bottom = 10.dp),
     )
 }
-
-@Composable
-private fun Header(connection: ConnectionState1, connected: Boolean) {
-    Row(
-        Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text("TVSRide", style = MaterialTheme.typography.headlineLarge)
-            Text(
-                connection.model.displayName,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Pill(
-            if (connected) "Connected" else connection.state.label,
-            connected,
-        )
-        Spacer(Modifier.width(8.dp))
-        Box(
-            Modifier
-                .size(36.dp)
-                .background(
-                    if (connected) LocalTilePalette.current.connected
-                    else MaterialTheme.colorScheme.outline,
-                    CircleShape,
-                ),
-        )
-    }
-}
-
-@Composable
-private fun Pill(text: String, on: Boolean) {
-    Surface(
-        shape = RoundedCornerShape(50),
-        color = if (on) LocalTilePalette.current.accent
-        else MaterialTheme.colorScheme.surfaceVariant,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-    ) {
-        Row(
-            Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                Icons.Filled.Bluetooth,
-                contentDescription = null,
-                modifier = Modifier.size(16.dp),
-                tint = MaterialTheme.colorScheme.primary,
-            )
-            Spacer(Modifier.width(6.dp))
-            Text(
-                text,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-        }
-    }
-}
-
-
 
 /**
  * The headline feature, so it sits above the rest of the vehicle cards and

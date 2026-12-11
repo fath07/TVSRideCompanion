@@ -79,6 +79,11 @@ redacted.
   to what the connected model supports. `Exit app` stops the foreground service
   and companion observation before closing the app; `Keep screen on` is
   foreground-scoped and off by default.
+- **Live Home dashboard.** The animated speedometer, odometer, connection-trip
+  distance, engine temperature and RPM are mapped from the process-scoped
+  session store. Fuel is shown as the cluster's six-bar reading, not a guessed
+  percentage or tank level. The phone-side navigation preview uses current HUD
+  text but does not claim the unverified physical row layout.
 - **Back.** System Back closes Scan, then returns to Home, then opens an exit
   dialog: `Stop & exit` does what `Exit app` does, `Keep running` leaves the
   app with the service alive, and Back or a tap outside dismisses. Back alone
